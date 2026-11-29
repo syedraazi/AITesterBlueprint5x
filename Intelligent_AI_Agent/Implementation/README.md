@@ -4,7 +4,7 @@ The workspace provides Test Strategy, Test Plan, and Test Case screens with a sh
 
 ## URL
 
-- **Production (Vercel):** `https://<your-project>.vercel.app` — replace this placeholder with the production domain assigned by Vercel after deployment. Use this URL for access without starting local commands.
+- **Production (Vercel):** `https://<your-project>.vercel.app` — replace this placeholder with the production domain assigned to the workspace after deployment. This is the single URL users open; it includes the Strategy, Plan, and Cases agents.
 - **Local development:** `http://127.0.0.1:5180` — available only on this computer while `npm run dev` is running; it is not a public or always-on URL.
 
 ## Run
@@ -22,16 +22,16 @@ The three agents and their source, templates, and tests are kept under `agents/`
 
 ## Vercel
 
-The workspace and each agent are separate Vercel projects because they have independent frontends and API functions. The existing Vercel project `ai` can be used for the workspace; create three more projects from the same Git repository for the agents.
+The workspace and each agent are separate Vercel projects because they have independent frontends and API functions. The existing Vercel project `ai` can be used for the workspace; create three more projects from the same Git repository for the agents. The three agent deployments are supporting services embedded in the workspace; share only the workspace production URL with users.
 
 In Vercel, import the same Git repository four times and set each project's **Root Directory**:
 
 | Project | Root Directory |
 | --- | --- |
-| Workspace (`ai`) | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation` |
-| Strategy | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/strategy/Implementation` |
-| Plan | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/plan/Implementation` |
-| Cases | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/cases/Implementation` |
+| Workspace (`ai`) | `Intelligent_AI_Agent/Implementation` |
+| Strategy | `Intelligent_AI_Agent/Implementation/agents/strategy/Implementation` |
+| Plan | `Intelligent_AI_Agent/Implementation/agents/plan/Implementation` |
+| Cases | `Intelligent_AI_Agent/Implementation/agents/cases/Implementation` |
 
 Each project includes its own Vercel API handler and build configuration. In **Settings → Environment Variables**, set the following for Production on all four projects:
 
