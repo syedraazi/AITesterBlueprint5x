@@ -22,6 +22,24 @@ The three agents and their source, templates, and tests are kept under `agents/`
 
 ## Vercel
 
-Deploy the three agent apps first, then deploy this workspace as `ai-intelligent-agent`. Set `VITE_STRATEGY_AGENT_URL`, `VITE_PLAN_AGENT_URL`, and `VITE_CASES_AGENT_URL` to the three deployed app URLs in this project's Vercel build environment, then redeploy the workspace. Add Jira and Groq settings as Vercel environment variables; `.env` files are excluded from deployment.
+The workspace and each agent are separate Vercel projects because they have independent frontends and API functions. The existing Vercel project `ai` can be used for the workspace; create three more projects from the same Git repository for the agents.
 
-The production URL becomes available after all four projects are deployed and configured. Vercel hosts the app so you do not need to keep a local command running; availability is subject to your Vercel account and plan.
+In Vercel, import the same Git repository four times and set each project's **Root Directory**:
+
+| Project | Root Directory |
+| --- | --- |
+| Workspace (`ai`) | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation` |
+| Strategy | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/strategy/Implementation` |
+| Plan | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/plan/Implementation` |
+| Cases | `Chapter_04_AI Agent/Vibe Coding/Intelligent AI Agent/Implementation/agents/cases/Implementation` |
+
+Each project includes its own Vercel API handler and build configuration. In **Settings → Environment Variables**, set the following for Production on all four projects:
+
+- `JIRA_BASE_URL`
+- `JIRA_EMAIL`
+- `JIRA_TOKEN` (or `JIRA_API_TOKEN`)
+- `GROQ_API_KEY`
+
+In the workspace project's environment, also set `VITE_STRATEGY_AGENT_URL`, `VITE_PLAN_AGENT_URL`, and `VITE_CASES_AGENT_URL` to the respective deployed agent URLs. These `VITE_` variables are included in browser code, so use them only for the public agent URLs, never for secrets. Redeploy the workspace after setting them.
+
+After deployment, replace the production URL placeholder above with the workspace URL shown by Vercel. Vercel hosting means you do not need to keep a local command running; availability depends on your Vercel account and plan.
