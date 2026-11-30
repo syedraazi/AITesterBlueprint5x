@@ -50,7 +50,7 @@ function App() {
     setLoading(true);
     setStatus("");
     try {
-      const response = await fetch("/api/plan/pdf", {
+      const response = await fetch("/api/plan-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan, issueId })
@@ -116,7 +116,7 @@ function Settings() {
     setTesting(service);
     setResults((previous) => ({ ...previous, [service]: "" }));
     try {
-      const response = await fetch(`/api/settings/test/${service}`);
+      const response = await fetch(`/api/test-${service}`);
       const data = await response.json();
       setResults((previous) => ({
         ...previous,

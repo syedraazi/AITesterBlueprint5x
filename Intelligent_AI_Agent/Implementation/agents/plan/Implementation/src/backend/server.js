@@ -201,7 +201,7 @@ app.post("/api/generate", async (request, response) => {
   }
 });
 
-app.post("/api/plan/pdf", (request, response) => {
+app.post("/api/plan-pdf", (request, response) => {
   const plan = String(request.body?.plan || "");
   const issueId = String(request.body?.issueId || "test-plan").replace(/[^A-Z0-9-]/gi, "");
   if (!plan.trim()) return response.status(400).json({ error: "Generate a test plan before downloading it." });
@@ -221,7 +221,7 @@ app.post("/api/plan/pdf", (request, response) => {
   document.end();
 });
 
-app.get("/api/settings/test/jira", async (_request, response) => {
+app.get("/api/test-jira", async (_request, response) => {
   const baseUrl = (process.env.JIRA_BASE_URL || "").replace(/\/$/, "");
   if (!baseUrl || !process.env.JIRA_EMAIL || !(process.env.JIRA_API_TOKEN || process.env.JIRA_TOKEN)) {
     return response.status(503).json({ error: "Jira configuration is missing." });
@@ -234,7 +234,7 @@ app.get("/api/settings/test/jira", async (_request, response) => {
   }
 });
 
-app.get("/api/settings/test/groq", async (_request, response) => {
+app.get("/api/test-groq", async (_request, response) => {
   if (!process.env.GROQ_API_KEY) {
     return response.status(503).json({ error: "Groq is not configured; deterministic generation is available." });
   }
