@@ -139,8 +139,8 @@ function handleError(response, error) {
   response.status(error.status || 500).json({ error: error.message || "An unexpected error occurred." });
 }
 
-app.get("/api/jira/:key", async (request, response) => {
-  const key = String(request.params.key || "").toUpperCase();
+app.get("/api/jira-issue", async (request, response) => {
+  const key = String(request.query.key || "").toUpperCase();
   if (!issueKeyPattern.test(key)) return response.status(400).json({ error: "Enter a valid Jira ticket key, for example SHOP-123." });
   try {
     response.json(await fetchJiraIssue(key));
@@ -159,7 +159,7 @@ app.post("/api/strategy", async (request, response) => {
   }
 });
 
-app.post("/api/strategy/pdf", async (request, response) => {
+app.post("/api/strategy-pdf", async (request, response) => {
   const strategy = request.body?.strategy;
   if (!strategy?.header?.title || !Array.isArray(strategy.sections)) {
     return response.status(400).json({ error: "A generated strategy is required to create a PDF." });
@@ -184,7 +184,7 @@ app.get("/api/connections", (_request, response) => {
   });
 });
 
-app.post("/api/connections/jira/test", async (_request, response) => {
+app.post("/api/test-jira", async (_request, response) => {
   try {
     const { baseUrl, email, token } = jiraConfig();
     let result;
@@ -208,7 +208,7 @@ app.post("/api/connections/jira/test", async (_request, response) => {
   }
 });
 
-app.post("/api/connections/groq/test", async (_request, response) => {
+app.post("/api/test-groq", async (_request, response) => {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return response.status(503).json({ error: "Groq API key is not configured." });
   try {

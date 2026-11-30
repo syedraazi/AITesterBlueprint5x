@@ -34,7 +34,7 @@ function App() {
     try {
       let ticket = sharedTicket?.key === key.trim().toUpperCase() ? sharedTicket : null;
       if (!ticket) {
-        const ticketResponse = await fetch(`/api/jira/${encodeURIComponent(key.trim().toUpperCase())}`);
+        const ticketResponse = await fetch(`/api/jira-issue?key=${encodeURIComponent(key.trim().toUpperCase())}`);
         ticket = await ticketResponse.json();
         if (!ticketResponse.ok) throw new Error(ticket.error || "Could not retrieve this Jira ticket.");
       }
@@ -59,7 +59,7 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/strategy/pdf", {
+      const response = await fetch("/api/strategy-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ strategy })
@@ -182,7 +182,8 @@ function Connections({ onBack }) {
     setTesting(service);
     setMessages((previous) => ({ ...previous, [service]: "" }));
     try {
-      const response = await fetch(`/api/connections/${service}/test`, { method: "POST" });
+      const endpoint = service === "jira" ? "/api/test-jira" : "/api/test-groq";
+      const response = await fetch(endpoint, { method: "POST" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `${service} connection test failed.`);
       setMessages((previous) => ({ ...previous, [service]: data.message }));
