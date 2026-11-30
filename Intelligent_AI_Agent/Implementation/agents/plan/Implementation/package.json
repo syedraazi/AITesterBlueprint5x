@@ -12,7 +12,7 @@
     "@vitejs/plugin-react": "latest",
     "dotenv": "latest",
     "express": "latest",
-    "pdfkit": "latest",
+    "pdfkit": "0.15.2",
     "react": "latest",
     "react-dom": "latest",
     "vite": "latest"
